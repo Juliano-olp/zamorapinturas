@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Lucas Bittencourt | Ortodontista de Alto Padrão</title>
+    
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. RESET E VARIÁVEIS --- */
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-gold-hover: #b8962e;
+            --text-white: #ffffff;
+            --text-gray: #e0e0e0;
+            --glass-bg: rgba(255, 255, 255, 0.07);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            /* Background: Imagem de clínica moderna com overlay escuro para profundidade */
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* --- 2. CONTAINER PRINCIPAL (GLASSMORPHISM) --- */
+        .card-container {
+            width: 100%;
+            max-width: 420px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 40px 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUpFade 1s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes slideUpFade {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- 3. TOPO (PERFIL) --- */
+        .profile-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-gold);
+            padding: 4px;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- 4. GRID DE BOTÕES --- */
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .btn-action {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 16px;
+            color: var(--text-white);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-action i {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--primary-gold);
+        }
+
+        .btn-action span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .btn-action:hover, .btn-action:active {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary-gold);
+            transform: scale(1.03);
+        }
+
+        /* --- 5. BOTÃO LARGO (SALVAR AGENDA) --- */
+        .btn-save {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: var(--primary-gold);
+            color: #000;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-save i { margin-right: 10px; font-size: 1.1rem; }
+
+        .btn-save:hover, .btn-save:active {
+            background: var(--primary-gold-hover);
+            transform: scale(1.02);
+        }
+
+        /* --- 6. CARD DE TRABALHOS --- */
+        .work-highlight {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 30px;
+        }
+
+        .work-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+
+        .work-info {
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .work-info h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .btn-details {
+            font-size: 0.7rem;
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* --- 7. FOOTER --- */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .social-links a {
+            color: var(--text-gray);
+            font-size: 1.4rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        footer p {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsividade para telas menores (iPhone SE) */
+        @media (max-height: 670px) {
+            .card-container { padding: 25px 20px; }
+            .profile-img { width: 90px; height: 90px; }
+            .bio { margin-bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <!-- 1. Perfil -->
+        <header>
+            <div class="profile-wrapper">
+                <!-- Foto via Unsplash (Placeholder de um dentista profissional) -->
+                <img src="https://images.unsplash.com/photo-1559839734-2b71f1e3c770?auto=format&fit=crop&q=80&w=400" alt="Dr. Lucas Bittencourt" class="profile-img">
+            </div>
+            <h1>Dr. Lucas Bittencourt</h1>
+            <h2>Ortodontista</h2>
+            <p class="bio">Referência em estética orofacial e alinhadores invisíveis. Unindo tecnologia de ponta e exclusividade para o seu melhor sorriso.</p>
+        </header>
+
+        <!-- 2. Grid de Botões Rápidos -->
+        <div class="action-grid">
+            <a href="https://wa.me/5511999999999" class="btn-action">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a href="#" class="btn-action">
+                <i class="fas fa-location-dot"></i>
+                <span>Onde Estamos</span>
+            </a>
+            <a href="mailto:contato@exemplo.com" class="btn-action">
+                <i class="fas fa-envelope"></i>
+                <span>E-mail</span>
+            </a>
+            <a href="#" class="btn-action">
+                <i class="fas fa-globe"></i>
+                <span>Site Oficial</span>
+            </a>
+        </div>
+
+        <!-- 3. Botão Salvar Contato -->
+        <a href="javascript:void(0);" class="btn-save" id="btnVcard">
+            <i class="fas fa-address-book"></i> Salvar na Agenda
+        </a>
+
+        <!-- 4. Destaque de Trabalho -->
+        <div class="work-highlight">
+            <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&q=80&w=200" alt="Sorriso" class="work-img">
+            <div class="work-info">
+                <h3>Sorria ainda hoje</h3>
+                <a href="#" class="btn-details">Ver portfólio de casos <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i></a>
+            </div>
+        </div>
+
+        <!-- 5. Rodapé e Sociais -->
+        <footer>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <p>&copy; 2026 Dr. Lucas Bittencourt</p>
+        </footer>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Função para simular o download de um VCard (Salvar Contato)
+        document.getElementById('btnVcard').addEventListener('click', function() {
+            const vcardData = 
+                "BEGIN:VCARD\n" +
+                "VERSION:3.0\n" +
+                "FN:Dr. Lucas Bittencourt\n" +
+                "ORG:Ortodontia de Luxo;\n" +
+                "TEL;TYPE=CELL:5511999999999\n" +
+                "EMAIL:contato@exemplo.com\n" +
+                "END:VCARD";
+
+            const blob = new Blob([vcardData], { type: "text/vcard" });
+            const url = window.URL.createObjectURL(blob);
+            const newLink = document.createElement('a');
+            newLink.download = "DrLucasBittencourt.vcf";
+            newLink.textContent = "Dr. Lucas";
+            newLink.href = url;
+            newLink.click();
+            
+            // Feedback visual rápido
+            const btn = this;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Adicionado';
+            setTimeout(() => { btn.innerHTML = originalText; }, 2000);
+        });
+
+        // Efeito de clique nos botões para Mobile (feedback visual)
+        const btns = document.querySelectorAll('.btn-action, .btn-save');
+        btns.forEach(btn => {
+            btn.addEventListener('touchstart', function() {
+                this.style.opacity = "0.7";
+            });
+            btn.addEventListener('touchend', function() {
+                this.style.opacity = "1";
+            });
+        });
+    </script>
+</body>
+</html>
